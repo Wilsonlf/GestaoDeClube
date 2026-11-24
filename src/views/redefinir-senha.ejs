@@ -13,7 +13,7 @@
 <main class="login-screen">
   <% if (token) { %>
     <form class="login-card" id="redefinir-form" data-token="<%= token %>" novalidate>
-      <div class="nav-crest" style="width:64px; height:64px; font-size:20px; margin:0 auto 14px;">ECAN</div>
+      <div class="nav-crest" style="width:64px; height:64px; font-size:20px; margin:0 auto 14px;"><img src="/img/escudo.png" alt="Escudo do ECAN"></div>
       <h1 style="font-size:18px;">Criar nova senha</h1>
       <p class="muted" style="margin:4px 0 22px; font-size:13px;">Use pelo menos 8 caracteres, com letras e números.</p>
 
@@ -38,7 +38,7 @@
     </form>
   <% } else { %>
     <div class="login-card">
-      <div class="nav-crest" style="width:64px; height:64px; font-size:20px; margin:0 auto 14px;">ECAN</div>
+      <div class="nav-crest" style="width:64px; height:64px; font-size:20px; margin:0 auto 14px;"><img src="/img/escudo.png" alt="Escudo do ECAN"></div>
       <h1 style="font-size:18px;">Link inválido ou expirado</h1>
       <p class="muted" style="margin:4px 0 22px; font-size:13px;">Este link de redefinição já foi usado ou passou do prazo de 1 hora. Peça um novo para continuar.</p>
       <a href="/esqueci-senha" class="btn btn-primary btn-block">Pedir novo link</a>

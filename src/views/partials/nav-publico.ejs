@@ -10,9 +10,9 @@
         <li><a href="/"<%- marcar('clube') %>>Clube</a></li>
         <li><a href="/noticias"<%- marcar('noticias') %>>Notícias</a></li>
         <li><a href="<%= base %>#elenco">Elenco</a></li>
+        <li><a href="/estadio"<%- marcar('estadio') %>>Estádio</a></li>
       </ul>
       <ul class="nav-links" style="justify-content:flex-end;">
-        <li><a href="/estadio"<%- marcar('estadio') %>>Estádio</a></li>
         <li><a href="/ingressos"<%- marcar('ingressos') %>>Ingressos</a></li>
         <li><a href="/planos"<%- marcar('planos') %>>Sócio</a></li>
         <% if (usuarioLogado) { %>
@@ -26,7 +26,7 @@
         <% } %>
       </ul>
     </div>
-    <div class="nav-crest" aria-hidden="true">ECAN</div>
+    <div class="nav-crest" aria-hidden="true"><img src="/img/escudo.png" alt="Escudo do ECAN"></div>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
   </div>
 </header>

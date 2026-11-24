@@ -35,7 +35,11 @@
       </form>
 
       <div class="data-table-wrap">
-        <table class="data-table">
+        <table class="data-table data-table-fixa">
+          <colgroup>
+            <col style="width:14%"><col style="width:10%"><col style="width:11%"><col style="width:19%">
+            <col style="width:130px"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:170px">
+          </colgroup>
           <thead>
             <tr>
               <th>Nome</th>
@@ -58,11 +62,11 @@
 
             <% (socios || []).forEach(function(s) { %>
               <tr>
-                <td class="emphasis"><%= s.Usuario ? s.Usuario.nome : '—' %></td>
-                <td><%= (s.Usuario && s.Usuario.cpf) ? s.Usuario.cpf : '—' %></td>
-                <td><%= (s.Usuario && s.Usuario.telefone) ? s.Usuario.telefone : '—' %></td>
-                <td><%= (s.Usuario && s.Usuario.email) ? s.Usuario.email : '—' %></td>
-                <td><span class="badge"><%= nomePlano(s.plano) %></span></td>
+                <td class="emphasis" title="<%= s.Usuario ? s.Usuario.nome : '' %>"><%= s.Usuario ? s.Usuario.nome : '—' %></td>
+                <td title="<%= (s.Usuario && s.Usuario.cpf) ? s.Usuario.cpf : '' %>"><%= (s.Usuario && s.Usuario.cpf) ? s.Usuario.cpf : '—' %></td>
+                <td title="<%= (s.Usuario && s.Usuario.telefone) ? s.Usuario.telefone : '' %>"><%= (s.Usuario && s.Usuario.telefone) ? s.Usuario.telefone : '—' %></td>
+                <td title="<%= (s.Usuario && s.Usuario.email) ? s.Usuario.email : '' %>"><%= (s.Usuario && s.Usuario.email) ? s.Usuario.email : '—' %></td>
+                <td class="sem-corte"><span class="badge"><%= nomePlano(s.plano) %></span></td>
                 <td>
                   <span class="status-tag <%= s.status === 'ativo' ? 'status-ativo' : 'status-inativo' %>">
                     <%= s.status || 'ativo' %>

@@ -137,7 +137,8 @@ const COR_MUTED = '#777777';
 function tituloSecao(doc, texto) {
     if (doc.y > 700) doc.addPage();
     doc.moveDown(1);
-    doc.font('Helvetica-Bold').fontSize(12).fillColor(COR_PRIMARIA).text(texto.toUpperCase());
+    doc.x = doc.page.margins.left;
+    doc.font('Helvetica-Bold').fontSize(12).fillColor(COR_PRIMARIA).text(texto.toUpperCase(), doc.page.margins.left, doc.y);
     doc.moveTo(doc.page.margins.left, doc.y + 2).lineTo(doc.page.width - doc.page.margins.right, doc.y + 2)
         .strokeColor(COR_PRIMARIA).lineWidth(1).stroke();
     doc.moveDown(0.6);
@@ -156,6 +157,7 @@ function tabela(doc, colunas, linhas) {
             x += colunas[i].largura;
         });
         doc.y = y + 15;
+        doc.x = x0;
         if (negrito) {
             doc.moveTo(x0, doc.y - 2).lineTo(x0 + colunas.reduce((s, c) => s + c.largura, 0), doc.y - 2)
                 .strokeColor('#bbbbbb').lineWidth(0.5).stroke();
@@ -238,6 +240,7 @@ async function gerarPdf(req, res) {
         const paginas = doc.bufferedPageRange();
         for (let i = 0; i < paginas.count; i++) {
             doc.switchToPage(paginas.start + i);
+            doc.page.margins.bottom = 0;
             doc.font('Helvetica').fontSize(8).fillColor(COR_MUTED)
                 .text(`Página ${i + 1} de ${paginas.count}`, 50, doc.page.height - 35, { width: doc.page.width - 100, align: 'center', lineBreak: false });
         }

@@ -39,7 +39,7 @@
         <% if (proximoJogo) { %>
           <span class="eyebrow"><%= proximoJogo.competicao || 'Próximo jogo' %></span>
           <div class="match-row">
-            <div class="crest-sm" aria-hidden="true">ECAN</div>
+            <div class="crest-sm" aria-hidden="true"><img src="/img/escudo.png" alt="Escudo do ECAN"></div>
             <div class="match-date">
               <strong><%= new Date(proximoJogo.dataPartida).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) %></strong>
               <span class="muted"><%= new Date(proximoJogo.dataPartida).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) %>h</span>
